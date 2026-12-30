@@ -1,0 +1,72 @@
+{
+  "rods": [
+    {
+      "id": "lullaby",
+      "name": "Lullaby",
+      "category": ["buffs", "money", "boss_hunt"],
+      "lureSpeed": 65,
+      "luck": 125,
+      "control": 0.20,
+      "resilience": 25,
+      "maxKg": 25000,
+      "passive": "10% chance de mutacao Peppermint, alta chance de perfurar o peixe enquanto puxa, +25% Sorte e modos alternaveis.",
+      "bestEnchants": ["Herculean", "Mystical", "Steady", "Clever"],
+      "skins": [
+        { "name": "Padrao", "effect": "Visual e fisica originais" },
+        { "name": "Prismatic Lullaby", "effect": "Altera particulas visuais da barra para tons prismaticos" }
+      ],
+      "history": [
+        { "version": "Lancamento", "note": "Status base altos com mecanica de modos" },
+        { "version": "Atual", "note": "Control 0.20 e 25,000kg base mantidos" }
+      ]
+    },
+    {
+      "id": "trident_rod",
+      "name": "Trident Rod",
+      "category": ["money", "afk"],
+      "lureSpeed": 20,
+      "luck": 150,
+      "control": 0.0,
+      "resilience": 0,
+      "maxKg": 6000,
+      "passive": "30% de chance de mutacao Atlantean (3x valor) e perfura o peixe atordoando-o.",
+      "bestEnchants": ["Hasty", "Quality", "Clever"],
+      "skins": [],
+      "history": [
+        { "version": "Atual", "note": "Excelente para farm de dinheiro AFK com Hasty" }
+      ]
+    },
+    {
+      "id": "rod_of_the_depths",
+      "name": "Rod Of The Depths",
+      "category": ["xp", "money", "afk"],
+      "lureSpeed": 65,
+      "luck": 130,
+      "control": 0.15,
+      "resilience": 10,
+      "maxKg": 30000,
+      "passive": "Invoca um fantasma a cada 3 pescas que entrega um peixe extra.",
+      "bestEnchants": ["Clever", "Abyssal", "Wormhole"],
+      "skins": [],
+      "history": [
+        { "version": "Atual", "note": "Uma das melhores para XP com encantamento Clever" }
+      ]
+    },
+    {
+      "id": "apollos_sunshot",
+      "name": "Apollo's Sunshot",
+      "category": ["boss_hunt", "money", "limited"],
+      "lureSpeed": 75,
+      "luck": 180,
+      "control": 0.18,
+      "resilience": 30,
+      "maxKg": 100000,
+      "passive": "Vara de Olimpo/Zeus com bonus solar e alta resistencia contra chefes.",
+      "bestEnchants": ["Mystical", "Resilient", "Herculean"],
+      "skins": [],
+      "history": [
+        { "version": "Atual", "note": "Obtida na area de Zeus no Olimpo" }
+      ]
+    }
+  ]
+}

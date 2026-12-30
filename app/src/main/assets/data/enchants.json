@@ -1,0 +1,10 @@
+{
+  "enchants": [
+    { "name": "Herculean", "type": "Normal (Enchant Relic)", "effect": "+25,000kg Max Kg, +0.2 Control, +10% Progress Speed", "bestFor": "Bosses e varas com barra pequena" },
+    { "name": "Hasty", "type": "Normal (Enchant Relic)", "effect": "+55% Lure Speed", "bestFor": "AFK Farm rapido sem precisar clicar muito em Agitar" },
+    { "name": "Clever", "type": "Normal (Enchant Relic)", "effect": "2.25x XP por captura", "bestFor": "Farm de Nivel / XP" },
+    { "name": "Abyssal", "type": "Normal (Enchant Relic)", "effect": "10% chance de mutacao Abyssal (3.5x valor)", "bestFor": "Farm de Dinheiro (C$)" },
+    { "name": "Mystical", "type": "Exalted (Exalted Relic)", "effect": "+45% Resilience, +25% Luck, +15% Lure Speed, +10% Progress Speed", "bestFor": "Boss Hunt e peixes miticos" },
+    { "name": "Sovereign", "type": "Exalted / Especial", "effect": "Aumenta drasticamente poder e mutacao quando carregado com reliquias", "bestFor": "Endgame / Chefes" }
+  ]
+}

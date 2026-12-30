@@ -1,0 +1,29 @@
+{
+  "guides": [
+    {
+      "title": "Maestria Lullaby (Manter Buffs por 3 Minutos)",
+      "steps": [
+        "1. Equipe a Lullaby com isca Squid ou Instant Catcher para fisgar rapido.",
+        "2. Ative o modo 'Lullaby Buff Monitor' no painel flutuante.",
+        "3. O bot vai priorizar pescas curtas e alternar o modo da vara nas setas giratorias assim que o timer de um buff baixar.",
+        "4. Mantenha a camera ocultando o HUD para evitar cliques acidentais na barra."
+      ]
+    },
+    {
+      "title": "Olimpo & Atlantida (Sobrevivencia Pos-Boss)",
+      "steps": [
+        "1. Selecione a vara no painel e ative 'Modo Boss / Evasao'.",
+        "2. Durante a pesca do chefe, o bot solta a barra se detectar flashes vermelhos/roxos de ataque.",
+        "3. No minigame pos-boss, use o joystick virtual ou deixe o modo evasao desviar dos projeteis."
+      ]
+    },
+    {
+      "title": "Apollo's Sunshot (Area de Zeus - Olimpo)",
+      "steps": [
+        "1. Va ate o templo de Zeus no Olimpo usando o Planador de Elite.",
+        "2. Utilize o Totem apropriado caso o evento solar nao esteja ativo.",
+        "3. Fale com o NPC da missao e equipe encantamento Mystical ou Herculean."
+      ]
+    }
+  ]
+}
