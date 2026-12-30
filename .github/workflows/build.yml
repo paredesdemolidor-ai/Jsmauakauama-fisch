@@ -12,7 +12,7 @@ jobs:
       - name: Baixar Arquivos do Repositorio
         uses: actions/checkout@v4
 
-      - name: Executar Script Instalador (.sh) se existir
+      - name: Executar Script Instalador (.sh)
         run: |
           if [ -f "criar_leviathan_os_v3.sh" ]; then
             bash criar_leviathan_os_v3.sh
@@ -25,14 +25,6 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-
-      - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Aceitar Licencas e Instalar SDK 34
-        run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Configurar Gradle 8.5
         uses: gradle/actions/setup-gradle@v3
