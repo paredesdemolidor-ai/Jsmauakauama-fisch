@@ -1,0 +1,48 @@
+name: Auto-Extrair e Compilar Leviathan OS
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar Arquivos do Repositorio
+        uses: actions/checkout@v4
+
+      - name: Executar Script Instalador (.sh)
+        run: |
+          if [ -f "criar_leviathan_os_v3.sh" ]; then
+            bash criar_leviathan_os_v3.sh
+            cp -rf LeviathanOS/. .
+            rm -rf LeviathanOS
+          fi
+
+      - name: Configurar Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Aceitar Licencas do Android SDK
+        run: |
+          mkdir -p "$ANDROID_HOME/licenses"
+          echo -e "\n24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_HOME/licenses/android-sdk-license"
+          echo -e "\n84831b9409646a918e30573bab4c9c91346d8abd" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
+
+      - name: Configurar Gradle 8.5
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.5'
+
+      - name: Compilar APK Debug
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Publicar APK para Download
+        uses: actions/upload-artifact@v4
+        with:
+          name: LeviathanOS-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
