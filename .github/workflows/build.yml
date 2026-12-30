@@ -1,21 +1,50 @@
-name: Build Leviathan OS APK
+name: Auto-Extrair e Compilar Leviathan OS
+
 on:
   push:
     branches: [ "main" ]
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Baixar Arquivos do Repositorio
+        uses: actions/checkout@v4
+
+      - name: Executar Script Instalador (.sh) se existir
+        run: |
+          if [ -f "criar_leviathan_os_v3.sh" ]; then
+            bash criar_leviathan_os_v3.sh
+            cp -rf LeviathanOS/. .
+            rm -rf LeviathanOS
+          fi
+
+      - name: Configurar Java 17 (Temurin)
+        uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-      - uses: android-actions/setup-android@v3
-      - name: Build Debug APK
-        run: gradle assembleDebug
-      - uses: actions/upload-artifact@v4
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Aceitar Licencas e Instalar SDK 34
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Configurar Gradle 8.5
+        uses: gradle/actions/setup-gradle@v3
         with:
-          name: LeviathanOS-Debug
+          gradle-version: '8.5'
+
+      - name: Compilar APK Debug
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Publicar APK para Download
+        uses: actions/upload-artifact@v4
+        with:
+          name: LeviathanOS-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
